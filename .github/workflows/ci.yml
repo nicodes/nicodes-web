@@ -17,8 +17,10 @@ name: CI
 # separate STEPS, so the log still shows which is which and a failure still says
 # so.
 
+run-name: "${{ case(github.event.pull_request.draft == true, format('Draft PR #{0} \u00b7 ', github.event.pull_request.number), '') }}${{ github.event.pull_request.title || github.event.head_commit.message || github.ref_name }}"
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
   workflow_dispatch:
@@ -33,6 +35,8 @@ concurrency:
 
 jobs:
   ci:
+    name: "${{ case(github.event.pull_request.draft == true, 'Draft - ', '') }}ci"
+    if: "${{ (github.event.pull_request.draft != true) }}"
     runs-on: ubuntu-latest
     # This build is seconds. Ten minutes means something has hung, and it should
     # say so here rather than sit until the runner's own timeout hours later.
