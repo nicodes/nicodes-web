@@ -1,0 +1,52 @@
+[tools]
+node = "24.18.1"
+bun = "1.3.14"
+actionlint = "1.7.12"
+shellcheck = "0.11.0"
+"github:nicodes/akros" = "0.0.17"
+gh = "2.83.0"
+gitleaks = "8.30.1"
+
+[env]
+BUN_OPTIONS = "--no-env-file"
+
+[settings.task]
+run_auto_install = false
+
+[tasks.help]
+description = "List the personal site's contributor tasks"
+run = "printf '%s\\n' 'mise run setup' 'mise run check' 'mise run lint' 'mise run build' 'mise run test' 'mise run clean'"
+
+[tasks.setup]
+description = "Install the pinned tools and locked site dependencies"
+run = ["mise install --locked", "mise exec -- akros --fetch", "bun install --frozen-lockfile"]
+
+[tasks.lint]
+description = "Check Astro pages and Qwik island types"
+run = "bun run typecheck"
+
+[tasks.build]
+description = "Generate the Astro static site"
+depends = ["lint"]
+run = ["akros clean dist", "bun run build"]
+
+[tasks."test:lint"]
+description = "Check workflow and shell policy"
+run = ["actionlint", "shellcheck tests/site-output.sh", "akros check"]
+
+[tasks."test:security"]
+description = "Scan authored site source"
+run = "gitleaks dir --redact --no-banner --max-target-megabytes=4 --config .gitleaks.toml ."
+
+[tasks.test]
+description = "Verify the built site contains its rendered home page"
+depends = ["test:lint", "test:security"]
+run = "bash tests/site-output.sh"
+
+[tasks.check]
+description = "Build and validate the personal site"
+run = ["mise run build", "mise run test"]
+
+[tasks.clean]
+description = "Remove generated Astro outputs"
+run = "akros clean dist .astro"
