@@ -160,6 +160,17 @@ export const projects: Project[] = [
     accent: "coral",
   },
   {
+    name: "Emden",
+    url: "https://nicodes.github.io/emden/",
+    tagline: "An entity component system in Goose",
+    blurb:
+      "Store typed components, query the entities that have them, and decide when systems run. The same simulation runs in a terminal, on a server and in Godot.",
+    category: "tools",
+    repo: "https://github.com/nicodes/emden",
+    stack: ["Goose"],
+    accent: "olive",
+  },
+  {
     name: "CT Calc",
     url: "https://www.ctcalc.com",
     tagline: "Contact time, calculated",

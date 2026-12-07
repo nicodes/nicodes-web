@@ -1,0 +1,80 @@
+- generic [active] [ref=f15e1]:
+  - link "Skip to content" [ref=f15e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f15e3]:
+    - banner [ref=f15e4]:
+      - link "Avior Studio home" [ref=f15e5] [cursor=pointer]:
+        - /url: /
+      - navigation "Sections" [ref=f15e6]:
+        - link "Games" [ref=f15e7] [cursor=pointer]:
+          - /url: /games
+        - link "Tools" [ref=f15e8] [cursor=pointer]:
+          - /url: /tools
+        - link "GitHub" [ref=f15e9] [cursor=pointer]:
+          - /url: https://github.com/aviorstudio
+    - main [ref=f15e13]:
+      - heading "Dev tools" [level=1] [ref=f15e14]
+      - paragraph [ref=f15e15]: Supporting open source
+      - region "gdam" [ref=f15e16]:
+        - figure "Install a Godot addon" [ref=f15e17]:
+          - code [ref=f15e20]: gdam init gdam add @aviorstudio/gd-router gdam install
+        - generic [ref=f15e21]:
+          - heading "gdam" [level=2] [ref=f15e22]
+          - paragraph [ref=f15e23]: Install Godot addons from GitHub Releases and pin them in a project manifest. Link a local addon while you develop it, and restore the same dependencies when a teammate clones the project.
+          - generic [ref=f15e24]:
+            - link "Get started" [ref=f15e25] [cursor=pointer]:
+              - /url: https://gdam.dev
+            - link "Browse the registry" [ref=f15e29] [cursor=pointer]:
+              - /url: https://app.gdam.dev
+            - link "GitHub" [ref=f15e33] [cursor=pointer]:
+              - /url: https://github.com/aviorstudio/gdam
+          - group [ref=f15e37]:
+            - generic "Explore 14 Godot addons" [ref=f15e38] [cursor=pointer]
+      - region "gdlint" [ref=f15e39]:
+        - figure "Check a GDScript project" [ref=f15e40]:
+          - code [ref=f15e43]: gdlint init gdlint
+        - generic [ref=f15e44]:
+          - heading "gdlint" [level=2] [ref=f15e45]
+          - paragraph [ref=f15e46]: Catch unused GDScript code, leftover debug prints, and orphaned UIDs from your Godot project directory. Choose which checks to run in gdlint.toml.
+          - generic [ref=f15e47]:
+            - link "Get started" [ref=f15e48] [cursor=pointer]:
+              - /url: https://gdlint.dev
+            - link "GitHub" [ref=f15e52] [cursor=pointer]:
+              - /url: https://github.com/aviorstudio/gdlint
+      - region "godot-goose" [ref=f15e56]:
+        - figure "mover.goose" [ref=f15e57]:
+          - code [ref=f15e60]: "import godot from \"../..\"; struct MoverProperties { speed: f64 = 48.0 }"
+        - generic [ref=f15e61]:
+          - heading "godot-goose" [level=2] [ref=f15e62]
+          - paragraph [ref=f15e63]: Write Godot 4 game code in Goose. Register classes, expose properties in the Inspector, and define signals through GDExtension bindings.
+          - generic [ref=f15e64]:
+            - link "Get started" [ref=f15e65] [cursor=pointer]:
+              - /url: https://aviorstudio.github.io/godot-goose/
+            - link "GitHub" [ref=f15e69] [cursor=pointer]:
+              - /url: https://github.com/aviorstudio/godot-goose
+      - region "spritesmith" [ref=f15e73]:
+        - figure "Early Castle Drop vector art" [ref=f15e74]:
+          - generic [ref=f15e75]:
+            - img "Castle Drop's red dragon"
+            - img "A Castle Drop goblin"
+        - generic [ref=f15e77]:
+          - heading "spritesmith" [level=2] [ref=f15e78]
+          - paragraph [ref=f15e79]: Create a vector sprite from a prompt or a reference image, then refine its look and motion in the web editor. Export SVGs, PNGs, or animation sheets for your game.
+          - generic [ref=f15e80]:
+            - link "Get started" [ref=f15e81] [cursor=pointer]:
+              - /url: https://spritesmith.ai/
+            - link "GitHub" [ref=f15e85] [cursor=pointer]:
+              - /url: https://github.com/aviorstudio/spritesmith
+    - contentinfo [ref=f15e89]:
+      - link "Avior Studio home" [ref=f15e90] [cursor=pointer]:
+        - /url: /
+      - paragraph [ref=f15e91]:
+        - link "Games" [ref=f15e92] [cursor=pointer]:
+          - /url: /games
+        - text: ·
+        - link "Tools" [ref=f15e93] [cursor=pointer]:
+          - /url: /tools
+        - text: ·
+        - link "GitHub" [ref=f15e94] [cursor=pointer]:
+          - /url: https://github.com/aviorstudio
+      - paragraph [ref=f15e95]: © 2026 Avior Studio
