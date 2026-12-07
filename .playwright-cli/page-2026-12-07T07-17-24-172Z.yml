@@ -1,0 +1,431 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Nicodes, home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - text: nicodes
+      - navigation "Main" [ref=e6]:
+        - link "Consulting" [ref=e7] [cursor=pointer]:
+          - /url: /consulting
+        - link "Portfolio" [ref=e8] [cursor=pointer]:
+          - /url: /portfolio
+        - button "Say hi" [ref=e13]:
+          - text: Say hi
+          - generic [aria-hidden] [ref=e14]: ▼
+  - main [ref=e16]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - heading "Doing the work" [level=1] [ref=e21]
+        - paragraph [ref=e22]: Ten years an engineer, and thirteen things I wanted to exist badly enough to build.
+      - blockquote [ref=e23]:
+        - paragraph [ref=e29]: "\"Talk is cheap. Show me the code\""
+        - generic [ref=e30]: — Linus Torvalds, linux-kernel mailing list
+        - paragraph [ref=e31]: Which is why every project below opens as a running demo — or the commands that run it — with a link to its source, rather than a screenshot and a claim.
+    - generic [ref=e33]:
+      - heading "Stavlos" [level=2] [ref=e34]
+      - iframe [ref=e38]:
+        - generic [ref=f1e1]:
+          - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+            - /url: "#main"
+          - banner [ref=f1e3]:
+            - generic [ref=f1e4]:
+              - link "Stavlos home" [ref=f1e5] [cursor=pointer]:
+                - /url: ./
+                - text: Stavlos
+              - navigation "Main navigation" [ref=f1e6]:
+                - link "Quickstart" [ref=f1e7] [cursor=pointer]:
+                  - /url: ./start/
+                - link "Docs" [ref=f1e8] [cursor=pointer]:
+                  - /url: ./docs/
+                - link "GitHub" [ref=f1e9] [cursor=pointer]:
+                  - /url: https://github.com/nicodes/stavlos
+          - main [ref=f1e10]:
+            - generic [ref=f1e11]:
+              - generic [ref=f1e12]:
+                - heading [level=1] [ref=f1e13]:
+                  - text: Work with agents
+                  - emphasis [ref=f1e14]: in your terminal.
+                - paragraph [ref=f1e15]: Open a Stavlos channel in your project, choose a model provider, and keep conversations and permission requests in view.
+                - generic [ref=f1e16]:
+                  - link "Get started" [ref=f1e17] [cursor=pointer]:
+                    - /url: ./start/
+                  - link "Read the docs" [ref=f1e18] [cursor=pointer]:
+                    - /url: ./docs/
+              - group "Example previews" [ref=f1e19]:
+                - figure [ref=f1e21]:
+                  - img "Stavlos terminal with channel navigation, the main agent, pending permissions, and the message composer." [ref=f1e22]
+                - group "Select an example" [ref=f1e23]:
+                  - button "Terminal channel" [pressed] [ref=f1e24] [cursor=pointer]
+                  - button "Provider picker" [ref=f1e25] [cursor=pointer]
+                  - button "Keyboard help" [ref=f1e26] [cursor=pointer]
+                - paragraph [ref=f1e27]: Selecting an example stops automatic rotation.
+          - status [ref=f1e28]
+      - generic [ref=e39]:
+        - paragraph [ref=e40]: An open-source agent harness in Go. It runs a tree of AI coding agents on your machine as long-lived actors you can prompt, steer, cancel and kill — from a terminal interface, or any client that speaks its JSON-RPC protocol.
+        - generic [ref=e41]:
+          - link "Visit ↗" [ref=e42] [cursor=pointer]:
+            - /url: https://www.stavlos.ai
+          - link "Code ↗" [ref=e43] [cursor=pointer]:
+            - /url: https://github.com/nicodes/stavlos
+    - generic [ref=e45]:
+      - heading "Ormos" [level=2] [ref=e46]
+      - iframe [ref=e50]:
+        - generic [ref=f2e1]:
+          - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+            - /url: "#main"
+          - banner [ref=f2e3]:
+            - generic [ref=f2e4]:
+              - link "Ormos home" [ref=f2e5] [cursor=pointer]:
+                - /url: ./
+                - text: Ormos
+              - navigation "Main navigation" [ref=f2e6]:
+                - link "Quickstart" [ref=f2e7] [cursor=pointer]:
+                  - /url: ./start/
+                - link "Docs" [ref=f2e8] [cursor=pointer]:
+                  - /url: ./docs/
+                - link "GitHub" [ref=f2e9] [cursor=pointer]:
+                  - /url: https://github.com/nicodes/ormos
+          - main [ref=f2e10]:
+            - generic [ref=f2e11]:
+              - generic [ref=f2e12]:
+                - heading [level=1] [ref=f2e13]:
+                  - text: Your local workspace,
+                  - emphasis [ref=f2e14]: in the browser.
+                - paragraph [ref=f2e15]: Open a shell, start an app, and preview it in the same window. Ormos runs on your machine and keeps terminals connected while you switch views.
+                - generic [ref=f2e16]:
+                  - link "Get started" [ref=f2e17] [cursor=pointer]:
+                    - /url: ./start/
+                  - link "Read the docs" [ref=f2e18] [cursor=pointer]:
+                    - /url: ./docs/
+              - group "Example previews" [ref=f2e19]:
+                - figure [ref=f2e21]:
+                  - img "The Ormos preview showing a local Field notes website on port 3000." [ref=f2e22]
+                - group "Select an example" [ref=f2e23]:
+                  - button "App preview" [pressed] [ref=f2e24] [cursor=pointer]
+                  - button "Terminal" [ref=f2e25] [cursor=pointer]
+                  - button "Shortcut controls" [ref=f2e26] [cursor=pointer]
+                - paragraph [ref=f2e27]: Selecting an example stops automatic rotation.
+          - status [ref=f2e28]
+      - generic [ref=e51]:
+        - paragraph [ref=e52]: An agent runs on a machine you own and makes one outbound connection to a hosted relay, so a browser anywhere gets a live terminal on that machine or a local port in an iframe. It never opens a listening socket.
+        - generic [ref=e53]:
+          - link "Visit ↗" [ref=e54] [cursor=pointer]:
+            - /url: https://www.ormos.dev
+          - link "Code ↗" [ref=e55] [cursor=pointer]:
+            - /url: https://github.com/nicodes/ormos
+    - generic [ref=e57]:
+      - heading "Komizo" [level=2] [ref=e58]
+      - iframe [ref=e62]:
+        - generic [ref=f3e1]:
+          - link "Skip to content" [ref=f3e2] [cursor=pointer]:
+            - /url: "#main"
+          - banner [ref=f3e3]:
+            - generic [ref=f3e4]:
+              - link "Komizo home" [ref=f3e5] [cursor=pointer]:
+                - /url: ./
+                - text: Komizo
+              - navigation "Main navigation" [ref=f3e6]:
+                - link "Quickstart" [ref=f3e7] [cursor=pointer]:
+                  - /url: ./start/
+                - link "Docs" [ref=f3e8] [cursor=pointer]:
+                  - /url: ./docs/
+                - link "GitHub" [ref=f3e9] [cursor=pointer]:
+                  - /url: https://github.com/nicodes/komizo
+          - main [ref=f3e10]:
+            - generic [ref=f3e11]:
+              - generic [ref=f3e12]:
+                - heading [level=1] [ref=f3e13]:
+                  - text: Deploy to
+                  - emphasis [ref=f3e14]: your own host.
+                - paragraph [ref=f3e15]: Komizo installs services, jobs, and static assets on Alpine. Describe the workload in source, admit each release against host policy, and inspect the deployed state with the owner client.
+                - generic [ref=f3e16]:
+                  - link "Get started" [ref=f3e17] [cursor=pointer]:
+                    - /url: ./start/
+                  - link "Read the docs" [ref=f3e18] [cursor=pointer]:
+                    - /url: ./docs/
+              - generic [ref=f3e19]:
+                - figure "From source to a live release" [ref=f3e20]:
+                  - list [ref=f3e22]:
+                    - listitem [ref=f3e23]:
+                      - strong [ref=f3e24]: Source
+                      - generic [ref=f3e25]: Workload and exact artifacts
+                    - listitem [ref=f3e26]:
+                      - text: ↓
+                      - strong [ref=f3e27]: Admission
+                      - generic [ref=f3e28]: Host grants and capacity
+                    - listitem [ref=f3e29]:
+                      - text: ↓
+                      - strong [ref=f3e30]: Activation
+                      - generic [ref=f3e31]: Services, jobs and readiness
+                    - listitem [ref=f3e32]:
+                      - text: ↓
+                      - strong [ref=f3e33]: Ingress
+                      - generic [ref=f3e34]: Routes to the ready release
+                - figure "One Alpine host" [ref=f3e35]:
+                  - generic [ref=f3e37]:
+                    - strong [ref=f3e39]: Caddy ingress
+                    - list [ref=f3e40]:
+                      - listitem [ref=f3e41]:
+                        - strong [ref=f3e42]: Static site
+                        - generic [ref=f3e43]: Read-only files
+                      - listitem [ref=f3e44]:
+                        - strong [ref=f3e45]: App service
+                        - generic [ref=f3e46]: Private Podman network
+                      - listitem [ref=f3e47]:
+                        - strong [ref=f3e48]: Preview service
+                        - generic [ref=f3e49]: Isolated application instance
+          - status [ref=f3e50]
+      - generic [ref=e63]:
+        - paragraph [ref=e64]: Deploys to your own server from GitHub Actions. A terminal interface sets the box up over SSH and gives each app its own deploy account, its own two privileged commands, and a share of one proxy.
+        - generic [ref=e65]:
+          - link "Visit ↗" [ref=e66] [cursor=pointer]:
+            - /url: https://www.komizo.dev
+          - link "Code ↗" [ref=e67] [cursor=pointer]:
+            - /url: https://github.com/nicodes/komizo
+    - generic [ref=e69]:
+      - heading "ghenv" [level=2] [ref=e70]
+      - iframe [ref=e74]:
+        - generic [ref=f4e1]:
+          - link "Skip to content" [ref=f4e2] [cursor=pointer]:
+            - /url: "#main"
+          - banner [ref=f4e3]:
+            - generic [ref=f4e4]:
+              - link "ghenv home" [ref=f4e5] [cursor=pointer]:
+                - /url: ./
+                - text: ghenv
+              - navigation "Main navigation" [ref=f4e6]:
+                - link "Quickstart" [ref=f4e7] [cursor=pointer]:
+                  - /url: ./start/
+                - link "Docs" [ref=f4e8] [cursor=pointer]:
+                  - /url: ./docs/
+                - link "GitHub" [ref=f4e9] [cursor=pointer]:
+                  - /url: https://github.com/nicodes/ghenv
+          - main [ref=f4e10]:
+            - generic [ref=f4e11]:
+              - generic [ref=f4e12]:
+                - heading [level=1] [ref=f4e13]:
+                  - text: Run locally with
+                  - emphasis [ref=f4e14]: Preview credentials.
+                - paragraph [ref=f4e15]: Use approved GitHub Preview variables and development secrets for a local command. ghenv retrieves the requested values and gives them to the child process in memory.
+                - generic [ref=f4e16]:
+                  - link "Get started" [ref=f4e17] [cursor=pointer]:
+                    - /url: ./start/
+                  - link "Read the docs" [ref=f4e18] [cursor=pointer]:
+                    - /url: ./docs/
+              - figure "GitHub Preview to a local process" [ref=f4e19]:
+                - list [ref=f4e21]:
+                  - listitem [ref=f4e22]:
+                    - strong [ref=f4e23]: Request
+                    - generic [ref=f4e24]: Name the Preview entries
+                  - listitem [ref=f4e25]:
+                    - text: ↓
+                    - strong [ref=f4e26]: Approve
+                    - generic [ref=f4e27]: GitHub environment rules
+                  - listitem [ref=f4e28]:
+                    - text: ↓
+                    - strong [ref=f4e29]: Encrypt
+                    - generic [ref=f4e30]: One-time key for the artifact
+                  - listitem [ref=f4e31]:
+                    - text: ↓
+                    - strong [ref=f4e32]: Launch
+                    - generic [ref=f4e33]: Inject values into the child
+          - status [ref=f4e34]
+      - generic [ref=e75]:
+        - paragraph [ref=e76]: Runs local development commands with explicitly approved GitHub Preview credentials. A companion Action encrypts the selected values for a temporary key held by the CLI, which decrypts them in memory and injects them into the child process — no local .env file.
+        - generic [ref=e77]:
+          - link "Visit ↗" [ref=e78] [cursor=pointer]:
+            - /url: https://www.ghenv.dev
+          - link "Code ↗" [ref=e79] [cursor=pointer]:
+            - /url: https://github.com/nicodes/ghenv
+    - generic [ref=e81]:
+      - heading "Reindr" [level=2] [ref=e82]
+      - iframe [ref=e86]:
+        - generic [ref=f5e1]:
+          - link "Skip to content" [ref=f5e2] [cursor=pointer]:
+            - /url: "#main"
+          - banner [ref=f5e3]:
+            - generic [ref=f5e4]:
+              - link "Reindr home" [ref=f5e5] [cursor=pointer]:
+                - /url: ./
+                - text: Reindr
+              - navigation "Main navigation" [ref=f5e6]:
+                - link "Quickstart" [ref=f5e7] [cursor=pointer]:
+                  - /url: ./start/
+                - link "Docs" [ref=f5e8] [cursor=pointer]:
+                  - /url: ./docs/
+                - link "GitHub" [ref=f5e9] [cursor=pointer]:
+                  - /url: https://github.com/nicodes/reindr
+          - main [ref=f5e10]:
+            - generic [ref=f5e11]:
+              - generic [ref=f5e12]:
+                - heading [level=1] [ref=f5e13]:
+                  - text: Give your agent
+                  - emphasis [ref=f5e14]: a live canvas.
+                - paragraph [ref=f5e15]: Reindr displays HTML from your agent session in a companion browser panel. Follow results on a dashboard, switch to another view, or send input back through a form.
+                - generic [ref=f5e16]:
+                  - link "Get started" [ref=f5e17] [cursor=pointer]:
+                    - /url: ./start/
+                  - link "Read the docs" [ref=f5e18] [cursor=pointer]:
+                    - /url: ./docs/
+              - group "Example previews" [ref=f5e19]:
+                - figure [ref=f5e21]:
+                  - img "Reindr’s session navigation and agent controls alongside a sample test dashboard" [ref=f5e22]
+                - group "Select an example" [ref=f5e23]:
+                  - button "Test dashboard" [pressed] [ref=f5e24] [cursor=pointer]
+                  - button "Report form" [ref=f5e25] [cursor=pointer]
+                - paragraph [ref=f5e26]: Selecting an example stops automatic rotation.
+          - status [ref=f5e27]
+      - generic [ref=e87]:
+        - paragraph [ref=e88]: Gives every OpenCode session an editable HTML canvas in a companion browser panel. The agent writes a normal file; Reindr handles live reload, sandboxing, session routing and interactions back to the agent.
+        - generic [ref=e89]:
+          - link "Visit ↗" [ref=e90] [cursor=pointer]:
+            - /url: https://reindr.dev
+          - link "Code ↗" [ref=e91] [cursor=pointer]:
+            - /url: https://github.com/nicodes/reindr-opencode
+    - generic [ref=e93]:
+      - heading "Spritesmith" [level=2] [ref=e94]
+      - iframe [ref=e98]:
+        - generic [ref=f6e1]:
+          - link "Skip to content" [ref=f6e2] [cursor=pointer]:
+            - /url: "#main"
+          - banner [ref=f6e3]:
+            - generic [ref=f6e4]:
+              - link "SpriteSmith home" [ref=f6e5] [cursor=pointer]:
+                - /url: ./
+                - text: SpriteSmith
+              - navigation "Main navigation" [ref=f6e6]:
+                - link "Quickstart" [ref=f6e7] [cursor=pointer]:
+                  - /url: ./start/
+                - link "Docs" [ref=f6e8] [cursor=pointer]:
+                  - /url: ./docs/
+                - link "GitHub" [ref=f6e9] [cursor=pointer]:
+                  - /url: https://github.com/aviorstudio/spritesmith
+          - main [ref=f6e10]:
+            - generic [ref=f6e11]:
+              - generic [ref=f6e12]:
+                - heading [level=1] [ref=f6e13]:
+                  - text: Make sprites
+                  - emphasis [ref=f6e14]: that move.
+                - paragraph [ref=f6e15]: Describe a creature or prop, refine its motion in the browser studio, and export the artwork for your project. Use the CLI when you want a pose from a script.
+                - generic [ref=f6e16]:
+                  - link "Get started" [ref=f6e17] [cursor=pointer]:
+                    - /url: ./start/
+                  - link "Read the docs" [ref=f6e18] [cursor=pointer]:
+                    - /url: ./docs/
+                  - link "Open app ↗" [ref=f6e19] [cursor=pointer]:
+                    - /url: https://app.spritesmith.ai/
+              - group "Example previews" [ref=f6e20]:
+                - figure [ref=f6e22]:
+                  - img "An illustrated amber lantern sprite with small feet and glowing glass" [ref=f6e23]
+                - group "Select an example" [ref=f6e24]:
+                  - button "Lantern illustration" [pressed] [ref=f6e25] [cursor=pointer]
+                  - button "Leaf illustration" [ref=f6e26] [cursor=pointer]
+                - paragraph [ref=f6e27]: Selecting an example stops automatic rotation.
+          - status [ref=f6e28]
+      - generic [ref=e99]:
+        - paragraph [ref=e100]: Describe a sprite and its animations, bring a reference, and refine the result through chat. An agent draws, renders and inspects each revision; export editable SVG frames, transparent PNG sheets and timing manifests for your game.
+        - link "Visit ↗" [ref=e102] [cursor=pointer]:
+          - /url: https://spritesmith.ai
+    - generic [ref=e104]:
+      - heading "Petalboard" [level=2] [ref=e105]
+      - iframe [ref=e109]
+      - generic [ref=e110]:
+        - paragraph [ref=e111]: "Guitar in, effects chain, amp, headphones out — a stack of stomp pedals with real knobs and footswitches, running on a Web Audio engine that monitors your playing live. A workshop builds custom pedals: serial and parallel lanes, four LFOs, and the enclosure to put them in."
+        - link "Visit ↗" [ref=e113] [cursor=pointer]:
+          - /url: https://www.petalboard.ai
+    - generic [ref=e115]:
+      - heading "Tone Split" [level=2] [ref=e116]
+      - iframe [ref=e120]
+      - generic [ref=e121]:
+        - paragraph [ref=e122]: Stack oscillators, give each a waveform, a level and a place between hard left and hard right, then watch both channels on a scope. 93 chord voicings to start from, and no backend at all.
+        - link "Visit ↗" [ref=e124] [cursor=pointer]:
+          - /url: https://www.tonesplit.com
+    - generic [ref=e126]:
+      - heading "Avior Studio" [level=2] [ref=e127]
+      - iframe [ref=e131]
+      - generic [ref=e132]:
+        - paragraph [ref=e133]: "The index to everything under the studio: developer tools on one side, games on the other. Every product is either linkable or explicitly marked as not."
+        - generic [ref=e134]:
+          - link "Visit ↗" [ref=e135] [cursor=pointer]:
+            - /url: https://www.avior.studio
+          - link "Code ↗" [ref=e136] [cursor=pointer]:
+            - /url: https://github.com/aviorstudio/aviorstudio-web
+    - generic [ref=e138]:
+      - heading "termcade" [level=2] [ref=e139]
+      - iframe [ref=e143]
+      - generic [ref=e144]:
+        - paragraph [ref=e145]: Classic games drawn at sub-cell resolution with block pixels. No game is compiled in — each is a sandboxed WebAssembly package, so the starter pack and anything you write install the same way.
+        - generic [ref=e146]:
+          - link "Visit ↗" [ref=e147] [cursor=pointer]:
+            - /url: https://www.termca.de
+          - link "Code ↗" [ref=e148] [cursor=pointer]:
+            - /url: https://github.com/aviorstudio/termcade
+    - generic [ref=e150]:
+      - heading "GDAM" [level=2] [ref=e151]
+      - iframe [ref=e155]
+      - generic [ref=e156]:
+        - paragraph [ref=e157]: Install, link, remove and publish Godot addons from a small CLI backed by a public registry. Addons come from GitHub release assets; a local one can be linked in place while you build it.
+        - generic [ref=e158]:
+          - link "Visit ↗" [ref=e159] [cursor=pointer]:
+            - /url: https://www.gdam.dev
+          - link "Code ↗" [ref=e160] [cursor=pointer]:
+            - /url: https://github.com/aviorstudio/gdam
+    - generic [ref=e162]:
+      - heading "gdlint" [level=2] [ref=e163]
+      - iframe [ref=e167]
+      - generic [ref=e168]:
+        - paragraph [ref=e169]: Finds what quietly accumulates in a Godot project — unused signals, stray debug prints, orphaned UID files, missing return types — and deliberately stays out of your architecture.
+        - generic [ref=e170]:
+          - link "Visit ↗" [ref=e171] [cursor=pointer]:
+            - /url: https://www.gdlint.dev
+          - link "Code ↗" [ref=e172] [cursor=pointer]:
+            - /url: https://github.com/aviorstudio/gdlint
+    - generic [ref=e174]:
+      - heading "Emden" [level=2] [ref=e175]
+      - iframe [ref=e179]
+      - generic [ref=e180]:
+        - paragraph [ref=e181]: Store typed components, query the entities that have them, and decide when systems run. The same simulation runs in a terminal, on a server and in Godot.
+        - generic [ref=e182]:
+          - link "Visit ↗" [ref=e183] [cursor=pointer]:
+            - /url: https://nicodes.github.io/emden/
+          - link "Code ↗" [ref=e184] [cursor=pointer]:
+            - /url: https://github.com/nicodes/emden
+    - generic [ref=e186]:
+      - heading "CT Calc" [level=2] [ref=e187]
+      - iframe [ref=e191]
+      - generic [ref=e192]:
+        - paragraph [ref=e193]: Works out contact time inactivation of Giardia and viruses across several disinfectants — the numbers a water operator needs to show EPA compliance.
+        - generic [ref=e194]:
+          - link "Visit ↗" [ref=e195] [cursor=pointer]:
+            - /url: https://www.ctcalc.com
+          - link "Code ↗" [ref=e196] [cursor=pointer]:
+            - /url: https://github.com/nicodes/ctcalc
+  - contentinfo [ref=e197]:
+    - generic [ref=e199]:
+      - generic [ref=e200]:
+        - generic [ref=e201]:
+          - heading "Got something worth building?" [level=2] [ref=e202]: Got somethingworth building?
+          - link "nicozessoules@gmail.com" [ref=e203] [cursor=pointer]:
+            - /url: mailto:nicozessoules@gmail.com
+        - navigation "Elsewhere" [ref=e204]:
+          - heading "Elsewhere" [level=3] [ref=e205]
+          - list [ref=e206]:
+            - listitem [ref=e207]:
+              - link "GitHub" [ref=e208] [cursor=pointer]:
+                - /url: https://github.com/nicodes
+                - text: GitHub ↗
+            - listitem [ref=e209]:
+              - link "LinkedIn" [ref=e210] [cursor=pointer]:
+                - /url: https://www.linkedin.com/in/nicozessoules
+                - text: LinkedIn ↗
+            - listitem [ref=e211]:
+              - link "Instagram" [ref=e212] [cursor=pointer]:
+                - /url: https://www.instagram.com/stonebloom
+                - text: Instagram ↗
+            - listitem [ref=e213]:
+              - link "Avior Studio" [ref=e214] [cursor=pointer]:
+                - /url: https://www.avior.studio
+                - text: Avior Studio ↗
+      - paragraph [ref=e215]: © 2026 Nico Zessoules — Built with love and a great deal of coffee.
