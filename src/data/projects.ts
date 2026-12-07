@@ -171,6 +171,28 @@ export const projects: Project[] = [
     accent: "olive",
   },
   {
+    name: "Loon",
+    url: "https://nicodes.github.io/loon/",
+    tagline: "A terminal UI library in Goose",
+    blurb:
+      "Lay out panels, draw styled text, widgets and pixels, read keys and the mouse, and test every frame without a terminal. The same code runs on Linux, macOS and Windows.",
+    category: "tools",
+    repo: "https://github.com/nicodes/loon",
+    stack: ["Goose"],
+    accent: "gold",
+  },
+  {
+    name: "Riffle",
+    url: "https://nicodes.github.io/riffle/",
+    tagline: "An audio library in Goose",
+    blurb:
+      "Decode WAV, FLAC, MP3, Ogg and M4A, play sounds through Goose's bundled mixer, and synthesize effects from tones and ADSR envelopes. Rendering is deterministic and needs no audio device.",
+    category: "tools",
+    repo: "https://github.com/nicodes/riffle",
+    stack: ["Goose"],
+    accent: "rose",
+  },
+  {
     name: "CT Calc",
     url: "https://www.ctcalc.com",
     tagline: "Contact time, calculated",
