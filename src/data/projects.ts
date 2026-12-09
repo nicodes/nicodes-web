@@ -182,13 +182,13 @@ export const projects: Project[] = [
     accent: "gold",
   },
   {
-    name: "Riffle",
-    url: "https://nicodes.github.io/riffle/",
+    name: "Gabble",
+    url: "https://nicodes.github.io/gabble/",
     tagline: "An audio library in Goose",
     blurb:
       "Decode WAV, FLAC, MP3, Ogg and M4A, play sounds through Goose's bundled mixer, and synthesize effects from tones and ADSR envelopes. Rendering is deterministic and needs no audio device.",
     category: "tools",
-    repo: "https://github.com/nicodes/riffle",
+    repo: "https://github.com/nicodes/gabble",
     stack: ["Goose"],
     accent: "rose",
   },
