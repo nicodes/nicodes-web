@@ -1,4 +1,4 @@
-<!-- Generated from private documentation source. Do not edit directly. Source SHA256: ef87df88b54d70ef303f237ed56229c5db99cf00fbf99b8aedca161461e1095f -->
+<!-- Generated from private documentation source. Do not edit directly. Source SHA256: c4bfdbe11c7e44957fffad99fa57772299a46d75af7e90f79b8aec0b2d46d2db -->
 
 # nicodes-web
 
@@ -47,12 +47,32 @@ The rules that follow from it:
 The site is static. Two components ship JavaScript, both Qwik islands, and both
 because they genuinely need it:
 
+- `ContactMenu` — the header's contact dropdown.
 - `MobileMenu` — the small-screen nav panel.
-- `WorkGrid` — the category filter, and holding each project's live demo behind
-  a button. Ten iframes on load would be ten page loads the visitor never asked
-  for.
 
 Everything else is HTML and CSS.
+
+## The portfolio
+
+`src/data/projects.ts` lists every public project from `nicodes` and
+`aviorstudio`, once per project rather than once per repository. Archived
+repositories and unannounced private products stay off it; announced games use
+only their public copy from avior.studio.
+
+The page has four sections, in this order:
+
+- **Apps** — things you open in a browser or on a phone.
+- **Games** — Avior Studio's games.
+- **Tools** — things you install and run: a CLI, a terminal or browser
+  interface, or a plugin.
+- **Packages** — pure libraries you import into your own code.
+
+A `featured` project gets a full row with its live site framed beside it; the
+rest are cards. A card frames its site too when it is a GitHub Pages site:
+automatically for a `github.io` URL, and with `preview: true` for a Pages site
+on a custom domain. Every frame is `loading="lazy"`, so the browser fetches a
+demo only as it nears the viewport. The project count in the portfolio and
+consulting headings comes from the data.
 
 ### The rollup workaround in `astro.config.mjs`
 

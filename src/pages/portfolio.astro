@@ -3,12 +3,24 @@ import Layout from "../layouts/Layout.astro";
 import Tux from "../assets/tux.svg";
 import DemoFrame from "../components/DemoFrame.astro";
 import TerminalFrame from "../components/TerminalFrame.astro";
-import { projects } from "../data/projects";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects, groups } from "../data/projects";
+
+const sections = groups
+  .map((group) => {
+    const all = projects.filter((p) => p.group === group.id);
+    return {
+      ...group,
+      featured: all.filter((p) => p.featured),
+      items: all.filter((p) => !p.featured),
+    };
+  })
+  .filter((section) => section.featured.length + section.items.length > 0);
 ---
 
 <Layout
   title="Portfolio — Nico Zessoules"
-  description="Sixteen shipped projects: an agent harness, self-hosted remote access, deploy tooling, local credential handoffs, agent interfaces, AI sprite generation, a guitar pedalboard, a stereo synthesizer, Godot developer tools, an entity component system, a terminal UI library, an audio library, a terminal arcade and more."
+  description={`${projects.length} projects: apps, games and tools, each with its source and, where there is one, a live demo.`}
   accent="var(--color-rose)"
 >
   <section class="relative overflow-hidden border-b-[3px] border-ink">
@@ -23,8 +35,8 @@ import { projects } from "../data/projects";
           </h1>
 
           <p class="mt-8 max-w-2xl text-xl font-semibold">
-            Ten years an engineer, and sixteen things I wanted to exist badly
-            enough to build.
+            Ten years an engineer, and {projects.length} things I wanted to exist
+            badly enough to build.
           </p>
         </div>
 
@@ -53,91 +65,144 @@ import { projects } from "../data/projects";
     </div>
   </section>
 
+  <nav
+    aria-label="Portfolio sections"
+    class="border-b-[3px] border-ink bg-paper"
+  >
+    <ul
+      class="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 py-4 sm:px-6"
+    >
+      {
+        sections.map((section) => (
+          <li>
+            <a
+              href={`#${section.id}`}
+              class="border-b-[3px] border-ink font-extrabold hover:border-rose hover:text-rose"
+            >
+              {section.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
   {
-    /* Same row rhythm as the about chapters: alternating background,
-       alternating side, the demo standing in for the photograph. */
-    projects.map((project, i) => (
-      <section
-        class:list={[
-          "border-b-[3px] border-ink",
-          i % 2 === 0 ? "bg-cream" : "",
-        ]}
-      >
-        {/*
-          Three grid children so the stack can be ordered: name, demo, then
-          words. On lg the demo spans both rows down one side and the name
-          sits directly above the text on the other.
-        */}
-        <div
-          class:list={[
-            "mx-auto grid max-w-6xl gap-6 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[540px_1fr] lg:gap-x-16 lg:gap-y-4",
-            i % 2 !== 0 && "lg:grid-cols-[1fr_540px]",
-          ]}
+    /* One section per group: a heading band, its featured rows (the demo
+       standing in for the photograph, alternating side and background),
+       then the rest as cards. */
+    sections.map((section) => (
+      <Fragment>
+        <section
+          id={section.id}
+          class="relative scroll-mt-4 overflow-hidden border-b-[3px] border-ink bg-mint"
         >
-          <h2
-            class:list={[
-              "text-5xl lg:row-start-1 lg:self-end",
-              i % 2 === 0 ? "lg:col-start-2" : "lg:col-start-1",
-            ]}
-          >
-            {project.name}
-          </h2>
-
-          <div
-            class:list={[
-              "w-full lg:row-span-2 lg:row-start-1 lg:self-center",
-              i % 2 === 0 ? "lg:col-start-1" : "lg:col-start-2",
-            ]}
-          >
-            {project.url ? (
-              <DemoFrame
-                url={project.url}
-                name={project.name}
-                panel={i % 2 === 0 ? "bg-mint" : "bg-cream"}
-              />
-            ) : (
-              <TerminalFrame
-                lines={project.terminal ?? []}
-                name={project.name}
-                panel={i % 2 === 0 ? "bg-mint" : "bg-cream"}
-              />
-            )}
+          <div class="halftone pointer-events-none absolute inset-0"></div>
+          <div class="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+            <h2 class="text-6xl sm:text-7xl display-tight">{section.title}</h2>
+            <p class="mt-4 max-w-2xl text-xl font-semibold">{section.intro}</p>
           </div>
+        </section>
 
-          <div
+        {section.featured.map((project, i) => (
+          <section
             class:list={[
-              "max-w-xl lg:row-start-2 lg:self-start",
-              i % 2 === 0 ? "lg:col-start-2" : "lg:col-start-1",
+              "border-b-[3px] border-ink",
+              i % 2 === 0 ? "bg-cream" : "",
             ]}
           >
-            <p class="text-xl font-semibold">{project.blurb}</p>
+            {/*
+              Three grid children so the stack can be ordered: name, demo, then
+              words. On lg the demo spans both rows down one side and the name
+              sits directly above the text on the other.
+            */}
+            <div
+              class:list={[
+                "mx-auto grid max-w-6xl gap-6 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[540px_1fr] lg:gap-x-16 lg:gap-y-4",
+                i % 2 !== 0 && "lg:grid-cols-[1fr_540px]",
+              ]}
+            >
+              <div
+                class:list={[
+                  "flex flex-wrap items-end gap-x-4 gap-y-2 lg:row-start-1 lg:self-end",
+                  i % 2 === 0 ? "lg:col-start-2" : "lg:col-start-1",
+                ]}
+              >
+                <h3 class="text-5xl">{project.name}</h3>
+                {project.status && (
+                  <span class="mb-2 border-2 border-ink bg-gold px-2 py-0.5 text-sm font-extrabold uppercase tracking-wide">
+                    {project.status}
+                  </span>
+                )}
+              </div>
 
-            <div class="mt-6 flex flex-wrap gap-6">
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-block border-b-[3px] border-ink text-lg font-extrabold hover:border-rose hover:text-rose"
-                >
-                  Visit ↗
-                </a>
-              )}
+              <div
+                class:list={[
+                  "w-full lg:row-span-2 lg:row-start-1 lg:self-center",
+                  i % 2 === 0 ? "lg:col-start-1" : "lg:col-start-2",
+                ]}
+              >
+                {project.url ? (
+                  <DemoFrame
+                    url={project.url}
+                    name={project.name}
+                    panel={i % 2 === 0 ? "bg-mint" : "bg-cream"}
+                  />
+                ) : (
+                  <TerminalFrame
+                    lines={project.terminal ?? []}
+                    name={project.name}
+                    panel={i % 2 === 0 ? "bg-mint" : "bg-cream"}
+                  />
+                )}
+              </div>
 
-              {project.repo && (
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-block border-b-[3px] border-ink text-lg font-extrabold hover:border-rose hover:text-rose"
-                >
-                  Code ↗
-                </a>
-              )}
+              <div
+                class:list={[
+                  "max-w-xl lg:row-start-2 lg:self-start",
+                  i % 2 === 0 ? "lg:col-start-2" : "lg:col-start-1",
+                ]}
+              >
+                <p class="text-xl font-semibold">{project.blurb}</p>
+
+                <div class="mt-6 flex flex-wrap gap-6">
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-block border-b-[3px] border-ink text-lg font-extrabold hover:border-rose hover:text-rose"
+                    >
+                      Visit ↗
+                    </a>
+                  )}
+
+                  {project.repo && (
+                    <a
+                      href={project.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-block border-b-[3px] border-ink text-lg font-extrabold hover:border-rose hover:text-rose"
+                    >
+                      Code ↗
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
+        ))}
+
+        {section.items.length > 0 && (
+          <section class="border-b-[3px] border-ink">
+            <div class="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 sm:py-20 md:grid-cols-2 lg:grid-cols-3">
+              {section.items.map((project) => (
+                <ProjectCard project={project} />
+              ))}
+            </div>
+          </section>
+        )}
+      </Fragment>
     ))
   }
 </Layout>
