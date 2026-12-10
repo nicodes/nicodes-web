@@ -1,0 +1,112 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+const preview =
+  project.preview ?? project.url?.includes(".github.io/") ?? false;
+
+// Full class strings, so Tailwind sees every one of them at build time.
+const stripe: Record<Project["accent"], string> = {
+  rose: "bg-rose",
+  gold: "bg-gold",
+  coral: "bg-coral",
+  olive: "bg-olive",
+  "mint-deep": "bg-mint-deep",
+};
+---
+
+<!--
+  The compact sibling of a featured row: no frame, no demo, just the words and
+  the links. The accent stripe is what keeps a long grid from reading as one
+  colour.
+-->
+<article
+  class="flex flex-col border-[3px] border-ink bg-paper shadow-sticker"
+>
+  <div class:list={["h-3 border-b-[3px] border-ink", stripe[project.accent]]}>
+  </div>
+
+  {
+    /*
+      GitHub Pages sites are cheap to frame and say more than the
+      blurb can. The page renders at desktop width and is scaled down to the
+      card, so it reads as a thumbnail of the real site rather than its
+      mobile layout; it stays scrollable. loading="lazy" keeps the grid from
+      fetching every site up front.
+    */
+    preview && (
+      <div class="relative aspect-[16/10] overflow-hidden border-b-[3px] border-ink bg-cream">
+        <div class="halftone pointer-events-none absolute inset-0"></div>
+        <iframe
+          src={project.url}
+          title={`Live demo of ${project.name}`}
+          loading="lazy"
+          class="absolute left-0 top-0 h-[250%] w-[250%] origin-top-left scale-[0.4]"
+        ></iframe>
+      </div>
+    )
+  }
+
+  <div class="flex flex-1 flex-col p-6">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <h3 class="text-3xl">{project.name}</h3>
+
+      {
+        project.status && (
+          <span class="border-2 border-ink bg-gold px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide">
+            {project.status}
+          </span>
+        )
+      }
+    </div>
+
+    <p class="mt-2 font-extrabold">{project.tagline}</p>
+
+    <p class="mt-3 font-semibold text-ink-soft">{project.blurb}</p>
+
+    {
+      project.stack.length > 0 && (
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {project.stack.map((item) => (
+            <li class="border-2 border-ink bg-cream px-2 py-0.5 text-xs font-bold">
+              {item}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="mt-auto flex flex-wrap gap-5 pt-6">
+      {
+        project.url && (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block border-b-[3px] border-ink font-extrabold hover:border-rose hover:text-rose"
+          >
+            Visit ↗
+          </a>
+        )
+      }
+
+      {
+        project.repo && (
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block border-b-[3px] border-ink font-extrabold hover:border-rose hover:text-rose"
+          >
+            Code ↗
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

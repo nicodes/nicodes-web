@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { projects } from "../data/projects";
 
 /* Ordered by what a visitor is most likely to have come here wanting. */
 const services = [
@@ -70,7 +71,7 @@ const engagements = [
           </h1>
 
           <p class="mt-8 max-w-2xl text-xl font-semibold">
-            Ten years an engineer, and sixteen things I built because I wanted them
+            Ten years an engineer, and {projects.length} things I built because I wanted them
             to exist. Available now to do that for you instead.
           </p>
 
