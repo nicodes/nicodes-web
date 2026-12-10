@@ -13,8 +13,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@builder.io/qwik": "^1.20.4",
-    "@fontsource-variable/archivo": "^5.3.0",
+    "@builder.io/qwik": "^1.20.5",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@qwikdev/astro": "^0.8.3",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.18.1",
